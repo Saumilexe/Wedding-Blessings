@@ -262,7 +262,7 @@ tr.flash td{animation:flash 1.8s ease-out}
   function lsLoad(){ try{ var r = localStorage.getItem(LS); return r ? JSON.parse(r) : []; }catch(e){ return []; } }
   function lsSave(){ try{ localStorage.setItem(LS, JSON.stringify(entries)); }catch(e){} }
   var inr = function(n){ return '₹' + Number(n).toLocaleString('en-IN', {maximumFractionDigits:2}); };
-  function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('show')},1800); }
+  function toast(t, ms){ var el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('show')}, ms||1800); }
   function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
 
   var seen = {};
@@ -419,7 +419,7 @@ tr.flash td{animation:flash 1.8s ease-out}
 
   // ---- persistence (Supabase) ----
   var sb = null, cloud = true;
-  function dbErr(e){ if(e){ console.error(e); toast('Could not save — check your connection'); } }
+  function dbErr(e){ if(e){ console.error(e); toast('Not saved: ' + (e.message || 'unknown error'), 9000); } }
   function uid(){
     if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16)});
