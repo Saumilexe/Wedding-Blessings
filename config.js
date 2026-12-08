@@ -3,6 +3,6 @@
 // protected by the login and the security rules in supabase.sql.
 // NEVER paste the "service_role" / secret key here.
 window.WEDDING_CONFIG = {
-  SUPABASE_URL: "https://zrwuyddjhlvicsnebtyv.supabase.co/rest/v1/",
+  SUPABASE_URL: "https://zrwuyddjhlvicsnebtyv.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_KsRF5lhv2xD8nmzK0fbO0g_UUOAXv-u"
 };
