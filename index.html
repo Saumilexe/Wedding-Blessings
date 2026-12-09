@@ -148,6 +148,12 @@ td.ac button:hover{transform:translateY(-2px);background:var(--gold-soft)}
 .odo .col{display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.16,.9,.25,1)}
 .odo .col b{display:block;height:1.2em;font-weight:inherit;text-align:center}
 .odo .ch{display:inline-block;white-space:pre}
+.allsec{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff;border-radius:18px;padding:16px 18px;margin:18px 0 0;text-align:center;box-shadow:var(--shadow)}
+:root[data-theme="dark"] .allsec{color:#2a1216}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .allsec{color:#2a1216}}
+.allsec .as-t{font-size:12px;text-transform:uppercase;letter-spacing:.1em;opacity:.9}
+.allsec .as-v{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(30px,6vw,44px);font-weight:700;line-height:1.15}
+.allsec .as-s{font-size:13px;opacity:.9}
 .stat{position:relative}
 .stat.glow::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;animation:ring 1s ease-out}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,151,58,.85)}100%{box-shadow:0 0 0 26px rgba(201,151,58,0)}}
@@ -293,6 +299,12 @@ header{padding-top:58px}
     <div class="secbar" id="secBar"></div>
   </header>
 
+  <section class="allsec" aria-label="All sections combined">
+    <div class="as-t">🙏 Total blessings received · all sections</div>
+    <div class="as-v" id="aTotal">₹0</div>
+    <div class="as-s" id="aSub"></div>
+  </section>
+
   <section class="stats" aria-label="Summary">
     <div class="stat"><div class="l">Guests</div><div class="v" id="sGuests">0</div></div>
     <div class="stat"><div class="l">Total received</div><div class="v" id="sTotal">₹0</div></div>
@@ -319,8 +331,8 @@ header{padding-top:58px}
         <button class="clear" id="clearQ" type="button" hidden aria-label="Clear search">×</button>
       </div>
       <select id="sort" aria-label="Sort">
+        <option value="old" selected>Oldest first</option>
         <option value="new">Newest first</option>
-        <option value="old">Oldest first</option>
         <option value="name">Name A–Z</option>
         <option value="high">Amount: high to low</option>
         <option value="low">Amount: low to high</option>
@@ -791,7 +803,17 @@ header{padding-top:58px}
     var l = entries.filter(function(e){ return e.sid === id; });
     return l.length + ' · ' + inr(l.reduce(function(s,e){ return s + e.amount; }, 0));
   }
+  function updateAll(){
+    var t = entries.reduce(function(s,e){ return s + e.amount; }, 0);
+    var parts = sections.map(function(s){
+      var l = entries.filter(function(e){ return e.sid === s.id; });
+      return s.emoji + ' ' + s.name + ' ' + inr(l.reduce(function(a,e){ return a + e.amount; }, 0));
+    });
+    $('aTotal').textContent = inr(t);
+    $('aSub').textContent = entries.length + (entries.length === 1 ? ' gift' : ' gifts') + (parts.length ? ' · ' + parts.join('  ·  ') : '');
+  }
   function updateChipMeta(){
+    updateAll();
     sections.forEach(function(s){ var el = document.querySelector('[data-cs="' + s.id + '"]'); if(el) el.textContent = chipMeta(s.id); });
   }
   function renderSections(){
