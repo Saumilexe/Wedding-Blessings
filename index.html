@@ -214,6 +214,25 @@ header{padding-top:58px}
 .abar{height:6px;border-radius:99px;background:var(--gold-soft);margin-top:7px;overflow:hidden}
 .abar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--maroon2))}
 .chip.all{border-style:solid}
+/* motion polish */
+.saving{pointer-events:none;opacity:.9}
+.saving::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
+.ghost.done{background:linear-gradient(135deg,#2e7d4f,#43a56f)!important;color:#fff!important;border-color:transparent!important;animation:boing .55s cubic-bezier(.3,1.6,.5,1)}
+.hrow.hin{animation:rowIn .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+.hrow.hnew{animation:newBk 2s ease-out both}
+@keyframes newBk{0%{opacity:0;transform:translateY(-16px) scale(.95);background:var(--mark)}30%{opacity:1;transform:none;background:var(--mark)}100%{background:transparent}}
+.hrow.busy{opacity:.55;pointer-events:none;background:linear-gradient(100deg,transparent 30%,var(--gold-soft) 50%,transparent 70%);background-size:220% 100%;animation:shimmer 1.1s linear infinite}
+.hact .sure{animation:wiggle .4s ease-in-out}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.hempty{animation:rise .5s both}
+#hList{animation:fadeIn .3s both}
+.abar i{transition:width .9s cubic-bezier(.16,.9,.25,1)}
+.arow.hin{animation:rowIn .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);pointer-events:none;animation:ripple .6s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.toast.show::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:currentColor;opacity:.45;transform-origin:left;animation:tbar var(--tm,1.8s) linear forwards}
+@keyframes tbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.chip.all .ce{animation:floaty 3s ease-in-out infinite}
 /* history & backups */
 .mcard.wide{max-width:580px}
 .hbar{display:flex;gap:8px;margin-bottom:12px}
@@ -456,7 +475,7 @@ header{padding-top:58px}
   function lsLoad(){ try{ var r = localStorage.getItem(LS); return r ? JSON.parse(r) : []; }catch(e){ return []; } }
   function lsSave(){ try{ localStorage.setItem(LS, JSON.stringify(entries)); }catch(e){} }
   var inr = function(n){ return '₹' + Number(n).toLocaleString('en-IN', {maximumFractionDigits:2}); };
-  function toast(t, ms){ var el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('show')}, ms||1800); }
+  function toast(t, ms){ var el=$('toast'); el.textContent=t; el.style.setProperty('--tm',(ms||1800)+'ms'); el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('show')}, ms||1800); }
   function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
 
   var seen = {};
@@ -574,7 +593,7 @@ header{padding-top:58px}
 
     var tb = $('rows'); tb.textContent = '';
     shown.forEach(function(e,i){
-      var tr = document.createElement('tr');
+      var tr = document.createElement('tr'); tr.dataset.id = e.id;
       if(!seen[e.id]){ seen[e.id]=1; tr.className='in'; tr.style.animationDelay = (Math.min(i,10)*55)+'ms'; }
       if(e.id===lastAdded){ tr.className += ' flash'; lastAdded = null; }
       var c = function(cls,child){ var td=document.createElement('td'); td.className=cls; if(typeof child==='string') td.textContent=child; else if(child) td.appendChild(child); tr.appendChild(td); return td; };
@@ -658,11 +677,86 @@ header{padding-top:58px}
     persist(e); resetForm(); if(!wasEdit) lastAdded = e.id; render(); $('name').focus(); celebrate(wasEdit);
   });
 
+  var reduced = function(){ return matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  // slide a row away (and collapse its height unless it is a table row), then call done
+  function removeRow(el, collapse, done){
+    if(!el || !el.animate || reduced()){ if(done) done(); return; }
+    var h = el.offsetHeight, a;
+    if(collapse){
+      el.style.overflow = 'hidden';
+      a = el.animate([
+        {opacity:1, transform:'translateX(0) scale(1)', height:h+'px'},
+        {opacity:0, transform:'translateX(70px) scale(.92)', height:h+'px', offset:.55},
+        {opacity:0, transform:'translateX(70px) scale(.92)', height:'0px', paddingTop:'0px', paddingBottom:'0px', borderBottomWidth:'0px'}
+      ], {duration:520, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'});
+    } else {
+      a = el.animate([
+        {opacity:1, transform:'translateX(0)'},
+        {opacity:0, transform:'translateX(60px)'}
+      ], {duration:380, easing:'cubic-bezier(.4,0,.8,.4)', fill:'forwards'});
+    }
+    a.onfinish = function(){ if(done) done(); };
+  }
+  function burstAt(el, n){
+    if(!el.animate || reduced()) return;
+    var r = el.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+    var cols = ['#c9973a','#f0c96b','#2e7d4f','#43a56f','#fff3cf'];
+    for(var i=0;i<(n||22);i++){
+      var p = document.createElement('div'); p.className = 'fx';
+      var w = 4+Math.random()*6; p.style.width = w+'px'; p.style.height = w+'px';
+      p.style.background = cols[i%cols.length]; p.style.borderRadius = '50%';
+      document.body.appendChild(p);
+      var a = Math.random()*Math.PI*2, d = 40+Math.random()*80;
+      p.animate([
+        {transform:'translate('+cx+'px,'+cy+'px) scale(1)', opacity:1},
+        {transform:'translate('+(cx+Math.cos(a)*d)+'px,'+(cy+Math.sin(a)*d)+'px) scale(.2)', opacity:0}
+      ], {duration:700+Math.random()*500, easing:'cubic-bezier(.15,.7,.3,1)'}).onfinish = (function(q){ return function(){ q.remove(); }; })(p);
+    }
+  }
+  // a floppy disk flies from one element into another (e.g. Save backup -> History)
+  function flyIcon(from, to, icon){
+    if(!from.animate || reduced()) return;
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    var f = document.createElement('div'); f.className = 'fx'; f.textContent = icon; f.style.fontSize = '24px'; document.body.appendChild(f);
+    var x0 = a.left + a.width/2 - 12, y0 = a.top + a.height/2 - 12, x1 = b.left + b.width/2 - 12, y1 = b.top + b.height/2 - 12;
+    f.animate([
+      {transform:'translate('+x0+'px,'+y0+'px) scale(.6)', opacity:0},
+      {transform:'translate('+x0+'px,'+(y0-50)+'px) scale(1.3)', opacity:1, offset:.35},
+      {transform:'translate('+x1+'px,'+y1+'px) scale(.4)', opacity:.9}
+    ], {duration:900, easing:'cubic-bezier(.4,0,.2,1)'}).onfinish = function(){
+      f.remove(); to.classList.remove('done'); void to.offsetWidth; to.classList.add('done'); setTimeout(function(){ to.classList.remove('done'); }, 700);
+    };
+  }
+  // count a number up/down smoothly
+  function tween(el, to, fmt){
+    var from = el._v || 0; el._v = to;
+    if(reduced() || from === to){ el.textContent = fmt(to); return; }
+    var t0 = performance.now(), dur = 900;
+    (function step(t){
+      var k = Math.min(1, (t - t0)/dur), e = 1 - Math.pow(1-k, 3);
+      el.textContent = fmt(from + (to - from)*e);
+      if(k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  // soft ripple on button presses
+  document.addEventListener('pointerdown', function(ev){
+    var b = ev.target.closest && ev.target.closest('button.primary, button.ghost, button.chip');
+    if(!b || reduced()) return;
+    var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height)*2, sp = document.createElement('span');
+    sp.className = 'rip'; sp.style.width = sp.style.height = d + 'px';
+    sp.style.left = (ev.clientX - r.left - d/2) + 'px'; sp.style.top = (ev.clientY - r.top - d/2) + 'px';
+    b.appendChild(sp); setTimeout(function(){ sp.remove(); }, 650);
+  });
   function askDelete(id){
     clearTimeout(confirmTimer);
     if(confirmId===id){
-      entries = entries.filter(function(x){return x.id!==id});
-      confirmId = null; removeRemote(id); toast('Deleted'); render(); return;
+      var tr = document.querySelector('#rows tr[data-id="' + id + '"]');
+      confirmId = null;
+      removeRow(tr, false, function(){
+        entries = entries.filter(function(x){return x.id!==id});
+        removeRemote(id); toast('Deleted'); render();
+      });
+      return;
     }
     confirmId = id; render();
     confirmTimer = setTimeout(function(){ confirmId=null; render(); }, 3000);
@@ -694,7 +788,7 @@ header{padding-top:58px}
   var hTab = 'backups', hGift = null;
   function fmtT(iso){ try{ return new Date(iso).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return String(iso); } }
   function mk(tag, cls, txt){ var n = document.createElement(tag); if(cls) n.className = cls; if(txt != null) n.textContent = txt; return n; }
-  function hmsg(t, bad){ var m = $('hMsg'); m.textContent = t || ''; m.className = bad ? 'err' : ''; }
+  function hmsg(t, bad){ var m = $('hMsg'); m.textContent = t || ''; m.className = bad ? 'err' : ''; if(bad) document.querySelectorAll('.hrow.busy').forEach(function(r){ r.classList.remove('busy'); }); }
   function sure(btn, label, fn){
     btn.onclick = function(){
       if(btn.dataset.armed){ fn(); return; }
@@ -703,7 +797,7 @@ header{padding-top:58px}
     };
   }
   function openHistory(giftId, giftName){
-    hGift = giftId || null; hTab = giftId ? 'changes' : 'backups';
+    hGift = giftId || null; hTab = giftId ? 'changes' : 'backups'; loadBackups.known = null;
     $('hTitle').textContent = giftId ? 'History of ' + giftName : 'History & backups';
     $('hist').hidden = false; renderHist();
   }
@@ -723,15 +817,30 @@ header{padding-top:58px}
       var box = $('hList'); box.textContent = '';
       if(r.error){ hmsg(r.error.message + ' — did you run supabase-history.sql?', true); return; }
       if(!r.data.length){ box.appendChild(mk('div','hempty','No backups yet. Click “Save backup now”.')); return; }
-      r.data.forEach(function(b){
+      var known = loadBackups.known, first = !known, nk = {};
+      r.data.forEach(function(b, i){
+        nk[b.id] = 1;
         var row = mk('div','hrow'), info = mk('div','hinfo'), act = mk('div','hact');
+        if(first){ row.classList.add('hin'); row.style.setProperty('--d', Math.min(i,8)*45 + 'ms'); }
+        else if(!known[b.id]){ row.classList.add('hnew'); }
         info.appendChild(mk('div','ht', b.label || 'Backup'));
         info.appendChild(mk('div','hs', fmtT(b.created_at) + ' · ' + b.count + ' entries · ' + inr(b.total)));
         var rb = mk('button','','Restore'), dl = mk('button','del','Delete');
-        sure(rb, 'Restore', function(){ restoreBackup(b.id); });
-        sure(dl, 'Delete', function(){ sb.from('gift_backups').delete().eq('id', b.id).then(function(x){ if(x.error) hmsg(x.error.message, true); else loadBackups(); }); });
+        sure(rb, 'Restore', function(){ row.classList.add('busy'); restoreBackup(b.id); });
+        sure(dl, 'Delete', function(){
+          row.classList.add('busy');
+          sb.from('gift_backups').delete().eq('id', b.id).then(function(x){
+            if(x.error){ hmsg(x.error.message, true); return; }
+            delete loadBackups.known[b.id];
+            removeRow(row, true, function(){
+              row.remove(); toast('Backup deleted 🗑');
+              if(!$('hList').querySelector('.hrow')) $('hList').appendChild(mk('div','hempty','No backups yet. Click “Save backup now”.'));
+            });
+          });
+        });
         act.appendChild(rb); act.appendChild(dl); row.appendChild(info); row.appendChild(act); box.appendChild(row);
       });
+      loadBackups.known = nk;
     });
   }
   function restoreBackup(id){
@@ -780,16 +889,30 @@ header{padding-top:58px}
     else { e = {id:h.gift_id, name:h.name, amount:Number(h.amount), remarks:h.remarks || '', ts:Date.now(), sid:curSection}; entries.push(e); }
     persist(e); render(); toast('Restored ' + h.name); setTimeout(loadChanges, 700);
   }
+  // spinner -> green tick + sparkles while a backup is saved
+  function saveBackupUI(btn, label, onOk, onErr){
+    if(btn.dataset.busy) return;
+    btn.dataset.busy = '1';
+    var orig = btn.textContent, t0 = Date.now();
+    btn.classList.add('saving'); btn.textContent = 'Saving…';
+    saveBackup(label).then(function(err){
+      setTimeout(function(){
+        btn.classList.remove('saving');
+        if(err){ btn.textContent = orig; delete btn.dataset.busy; onErr(err); return; }
+        btn.classList.add('done'); btn.textContent = '✓ Saved'; burstAt(btn, 26);
+        onOk();
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent = orig; delete btn.dataset.busy; }, 1500);
+      }, Math.max(0, 700 - (Date.now() - t0)));
+    });
+  }
   $('backupBtn').onclick = function(){
     if(!entries.length){ toast('Nothing to back up yet'); return; }
-    saveBackup('').then(function(err){ if(err) dbErr(err); else toast('Backup saved ✓'); });
+    var b = this;
+    saveBackupUI(b, '', function(){ toast('Backup saved ✓'); flyIcon(b, $('histBtn'), '💾'); }, dbErr);
   };
   $('hSave').onclick = function(){
     if(!entries.length){ hmsg('Nothing to back up yet.', true); return; }
-    saveBackup($('hLabel').value.trim().slice(0,80)).then(function(err){
-      if(err){ hmsg(err.message, true); return; }
-      $('hLabel').value = ''; loadBackups(); toast('Backup saved ✓');
-    });
+    saveBackupUI(this, $('hLabel').value.trim().slice(0,80), function(){ $('hLabel').value = ''; loadBackups(); toast('Backup saved ✓'); }, function(err){ hmsg(err.message, true); });
   };
   $('histBtn').onclick = function(){ openHistory(); };
   $('hClose').onclick = function(){ $('hist').hidden = true; };
@@ -810,20 +933,21 @@ header{padding-top:58px}
     var l = entries.filter(function(e){ return e.sid === id; });
     return l.length + ' · ' + inr(l.reduce(function(s,e){ return s + e.amount; }, 0));
   }
-  function renderAll(){
+  function renderAll(anim){
     var t = entries.reduce(function(s,e){ return s + e.amount; }, 0);
     var mx = entries.reduce(function(m,e){ return Math.max(m,e.amount); }, 0);
-    $('aTotal').textContent = inr(t);
+    if(anim) $('aTotal')._v = 0;
+    tween($('aTotal'), t, inr);
     $('aSub').textContent = entries.length + (entries.length === 1 ? ' gift' : ' gifts') + ' across ' + sections.length + (sections.length === 1 ? ' section' : ' sections') + ' · highest ' + inr(mx) + ' · average ' + inr(entries.length ? t/entries.length : 0);
     var box = $('aRows'); box.textContent = '';
-    sections.forEach(function(s){
+    sections.forEach(function(s, si){
       var l = entries.filter(function(e){ return e.sid === s.id; });
       var sum = l.reduce(function(a,e){ return a + e.amount; }, 0);
       var pct = t ? Math.round(sum / t * 100) : 0;
-      var r = mk('div', 'arow'), h = mk('div', 'ah');
+      var r = mk('div', 'arow' + (anim ? ' hin' : '')), h = mk('div', 'ah'); if(anim) r.style.setProperty('--d', si*80 + 'ms');
       h.appendChild(mk('span', 'an', s.emoji + ' ' + s.name)); h.appendChild(mk('span', 'aa', inr(sum)));
       r.appendChild(h); r.appendChild(mk('div', 'as', l.length + (l.length === 1 ? ' gift' : ' gifts') + ' · ' + pct + '% of total'));
-      var bar = mk('div', 'abar'), fill = document.createElement('i'); fill.style.width = pct + '%'; bar.appendChild(fill); r.appendChild(bar);
+      var bar = mk('div', 'abar'), fill = document.createElement('i'); fill.style.width = anim ? '0%' : pct + '%'; bar.appendChild(fill); if(anim) setTimeout(function(){ fill.style.width = pct + '%'; }, 120 + si*80); r.appendChild(bar);
       r.onclick = function(){ $('allModal').hidden = true; pickSection(s.id); }; r.style.cursor = 'pointer';
       box.appendChild(r);
     });
@@ -848,7 +972,7 @@ header{padding-top:58px}
     var aw = mk('span'); aw.appendChild(mk('span', 'cn', 'All blessings'));
     var asm = mk('small', 'cs', ''); asm.id = 'allChipMeta'; aw.appendChild(asm);
     al.appendChild(mk('span', 'ce', '🙏')); al.appendChild(aw);
-    al.onclick = function(){ renderAll(); $('allModal').hidden = false; }; bar.appendChild(al);
+    al.onclick = function(){ $('allModal').hidden = false; renderAll(true); }; bar.appendChild(al);
     var add = mk('button', 'chip add', '＋ New section'); add.type = 'button'; add.onclick = function(){ openSec(null); }; bar.appendChild(add);
     var ed = mk('button', 'chip round', '✎'); ed.type = 'button'; ed.title = 'Edit this section'; ed.setAttribute('aria-label', 'Edit this section');
     ed.onclick = function(){ if(curSection) openSec(curSection); }; bar.appendChild(ed);
