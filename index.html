@@ -232,7 +232,6 @@ header{padding-top:58px}
 @keyframes ripple{to{transform:scale(1);opacity:0}}
 .toast.show::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:currentColor;opacity:.45;transform-origin:left;animation:tbar var(--tm,1.8s) linear forwards}
 @keyframes tbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.chip.all .ce{animation:floaty 3s ease-in-out infinite}
 /* history & backups */
 .mcard.wide{max-width:580px}
 .hbar{display:flex;gap:8px;margin-bottom:12px}
@@ -301,7 +300,6 @@ header{padding-top:58px}
     <p class="sub2">Sign in to open your private record</p>
     <div class="tabs"><button type="button" id="tabIn" class="on">Sign in</button><button type="button" id="tabUp">Create account</button></div>
     <form id="authForm">
-      <div class="row"><label for="uname">Your name</label><input id="uname" maxlength="60" autocomplete="name" placeholder="e.g. Saumil"></div>
       <div class="row"><label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
       <div class="row"><label for="pw">Password</label><input id="pw" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
       <button class="primary" id="aBtn" type="submit" style="width:100%">Sign in</button>
@@ -1161,7 +1159,7 @@ header{padding-top:58px}
     $('tabIn').classList.toggle('on', m==='in'); $('tabUp').classList.toggle('on', m==='up');
     $('aBtn').textContent = m==='in' ? 'Sign in' : 'Create account';
     $('pw').autocomplete = m==='in' ? 'current-password' : 'new-password';
-    $('forgot').hidden = m!=='in'; $('uname').required = m==='up'; amsg('');
+    $('forgot').hidden = m!=='in'; amsg('');
   }
   $('tabIn').onclick = function(){ setMode('in'); };
   $('tabUp').onclick = function(){ setMode('up'); };
@@ -1180,13 +1178,12 @@ header{padding-top:58px}
     sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
     $('authForm').addEventListener('submit', function(ev){
       ev.preventDefault();
-      var email = $('email').value.trim(), pw = $('pw').value, nm = $('uname').value.trim();
+      var email = $('email').value.trim(), pw = $('pw').value;
       $('aBtn').disabled = true; amsg('One moment…');
-      var p = mode==='in' ? sb.auth.signInWithPassword({email:email, password:pw}) : sb.auth.signUp({email:email, password:pw, options:{data:{full_name:nm}}});
+      var p = mode==='in' ? sb.auth.signInWithPassword({email:email, password:pw}) : sb.auth.signUp({email:email, password:pw});
       p.then(function(r){
         $('aBtn').disabled = false;
         if(r.error){ amsg(r.error.message, true); return; }
-        if(mode==='in' && nm && r.data && r.data.user && (r.data.user.user_metadata||{}).full_name!==nm){ sb.auth.updateUser({data:{full_name:nm}}); }
         if(mode==='up' && !r.data.session){ setMode('in'); amsg('Account created. Check your email to confirm it, then sign in.'); }
         else amsg('');
       }).catch(function(){ $('aBtn').disabled = false; amsg('Network problem. Please try again.', true); });
