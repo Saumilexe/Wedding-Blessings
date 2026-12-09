@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Wedding Gift Ledger</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='b'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23a42e40'/%3E%3Cstop%20offset='1'%20stop-color='%23561120'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23fff0b8'/%3E%3Cstop%20offset='1'%20stop-color='%23d9a441'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='15'%20fill='url(%23b)'/%3E%3Cpath%20d='M32%207C41%2019%2043%2027%2032%2038%2021%2027%2023%2019%2032%207Z'%20fill='url(%23g)'/%3E%3Cpath%20d='M32%2020C36%2026%2036.500%2030%2032%2034%2027.500%2030%2028%2026%2032%2020Z'%20fill='%23e0602e'/%3E%3Cpath%20d='M10%2039H54C54%2051%2044%2057%2032%2057%2020%2057%2010%2051%2010%2039Z'%20fill='url(%23g)'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#7a1f2b">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
@@ -199,6 +201,63 @@ header{padding-top:58px}
 #pMsg{min-height:22px;font-size:13px;margin-top:12px;text-align:center;color:var(--ok)}
 #pMsg.err{color:var(--danger)}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* history & backups */
+.mcard.wide{max-width:580px}
+.hbar{display:flex;gap:8px;margin-bottom:12px}
+.hbar input{flex:1}.hbar button{white-space:nowrap}
+#hList{max-height:50vh;overflow:auto}
+.hrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.hinfo{min-width:0}.ht{font-weight:600;word-break:break-word}.hs{font-size:12px;color:var(--muted);word-break:break-word}
+.hact{display:flex;gap:6px;flex-shrink:0}
+.hact button{padding:6px 10px;font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.hact .del{color:var(--danger)}.hact .sure{background:var(--danger);color:#fff;border-color:var(--danger)}
+.hempty{text-align:center;color:var(--muted);padding:22px 8px;font-size:14px}
+#hMsg{min-height:20px;font-size:13px;margin-top:10px;text-align:center;color:var(--ok)}#hMsg.err{color:var(--danger)}
+.chk{display:flex;gap:8px;align-items:center;margin:14px 0;font-size:13px;color:var(--ink)}
+.chk input{width:auto}
+#impPrev td{padding:8px 6px;font-size:13px}
+/* profile tabs */
+.mcard{max-width:480px}
+.phead{text-align:center;margin-bottom:16px}
+.pav{width:68px;height:68px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;font-weight:700;color:#5a1220;background:radial-gradient(circle at 30% 30%,#fff3cf,#f0c96b 55%,#c9973a);box-shadow:0 0 0 4px var(--gold-soft),0 10px 22px rgba(201,151,58,.4);animation:pop .5s cubic-bezier(.2,.9,.3,1.3) both}
+.phn{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:700;color:var(--maroon);line-height:1.15}
+.phe{font-size:13px;color:var(--muted);word-break:break-all}
+.ptabs{position:relative;display:flex;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:5px;overflow-x:auto}
+.pind{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:14px;background:linear-gradient(135deg,#7a1f2b,#9c2a3a);box-shadow:0 8px 16px rgba(122,31,43,.35);transition:left .4s cubic-bezier(.3,1.3,.5,1),width .4s cubic-bezier(.3,1.3,.5,1);z-index:0}
+.ptab{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:var(--muted);padding:9px 8px;border-radius:14px;font-size:12px;font-weight:600;transition:color .25s}
+.ptab .ti{font-size:18px;line-height:1;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.ptab:hover .ti{transform:translateY(-2px) scale(1.12)}
+.ptab.on{color:#fff}
+.ppanel{margin-top:18px;animation:slideIn .4s cubic-bezier(.2,.8,.2,1) both}
+.ppanel[hidden]{display:none}
+.ppanel input{margin-bottom:12px}
+.ppanel .full{width:100%}
+.dcard{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:var(--bg);transition:transform .2s,box-shadow .2s}
+.dcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.dcard .ic{font-size:26px}
+.dcard .dt{flex:1;text-align:left}
+.dcard b{display:block;color:var(--maroon);font-size:15px}
+.dcard small{color:var(--muted);font-size:12px}
+.dcard button{white-space:nowrap;padding:9px 14px;font-size:13px}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+
+/* sections */
+.secbar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.chip{display:flex;align-items:center;gap:9px;padding:7px 16px 7px 7px;border-radius:999px;text-align:left;background:rgba(255,255,255,.12);border:1px solid rgba(240,201,107,.45);color:#fff6e3;font-size:14px;font-weight:500;backdrop-filter:blur(3px);animation:pop .5s cubic-bezier(.2,.9,.3,1.3) both;transition:transform .2s,background .25s,box-shadow .25s,color .25s}
+.chip .ce{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:17px;transition:transform .5s,background .25s}
+.chip .cn{display:block;line-height:1.2}
+.chip small{display:block;font-size:11px;opacity:.78;font-weight:400;line-height:1.2}
+.chip:hover{transform:translateY(-3px);background:rgba(255,255,255,.22)}
+.chip.on{background:linear-gradient(135deg,#fff3cf,#f0c96b);color:#5a1220;border-color:#fff3cf;box-shadow:0 10px 26px rgba(240,201,107,.55);transform:translateY(-3px)}
+.chip.on .ce{background:#7a1f2b;transform:rotate(360deg) scale(1.08)}
+.chip.add{border-style:dashed;padding:10px 16px}
+.chip.round{padding:10px 14px;font-size:16px}
+.emojis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.emojis button{padding:8px 0;font-size:22px;line-height:1.2;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;transition:transform .15s,border-color .15s,background .15s}
+.emojis button:hover{transform:translateY(-2px)}
+.emojis button.on{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 3px var(--gold-soft);transform:scale(1.1)}
+#listTitle{margin:0 0 12px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
@@ -231,6 +290,7 @@ header{padding-top:58px}
     <h1>Wedding Gift Ledger</h1>
     <p class="sub">A keepsake record of every blessing and gift we received</p>
     <div class="welcome" id="welcome" hidden></div>
+    <div class="secbar" id="secBar"></div>
   </header>
 
   <section class="stats" aria-label="Summary">
@@ -251,6 +311,7 @@ header{padding-top:58px}
   </section>
 
   <section class="card">
+    <h2 id="listTitle"></h2>
     <div class="tools">
       <div class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -264,7 +325,11 @@ header{padding-top:58px}
         <option value="high">Amount: high to low</option>
         <option value="low">Amount: low to high</option>
       </select>
+      <button class="ghost" id="importBtn" type="button">⬆ Import CSV</button>
+      <input type="file" id="csvFile" accept=".csv,text/csv,text/plain" hidden>
       <button class="ghost" id="exportBtn" type="button">⬇ Export CSV</button>
+      <button class="ghost" id="backupBtn" type="button">💾 Save backup</button>
+      <button class="ghost" id="histBtn" type="button">🕘 History</button>
     </div>
     <p class="meta" id="meta"></p>
     <div class="tablewrap">
@@ -280,13 +345,83 @@ header{padding-top:58px}
 <div class="modal" id="profile" hidden>
   <div class="mcard">
     <button class="mx" id="pClose" type="button" aria-label="Close">×</button>
-    <div class="atitle" style="font-size:30px;text-align:center">My profile</div>
-    <p class="sub2" id="pEmail" style="text-align:center;word-break:break-all"></p>
-    <div class="psec"><h3>Name</h3><input id="pName" maxlength="60" placeholder="Your name"><button class="primary" id="pNameBtn" type="button">Save name</button></div>
-    <div class="psec"><h3>Current password</h3><input id="pCur" type="password" autocomplete="current-password" placeholder="Needed to change email or password"></div>
-    <div class="psec"><h3>Change email</h3><input id="pNewEmail" type="email" autocomplete="email" placeholder="New email address"><button class="primary" id="pEmailBtn" type="button">Update email</button><p class="hint">We’ll send a confirmation link. The email changes after you confirm it.</p></div>
-    <div class="psec"><h3>Change password</h3><input id="pNew1" type="password" autocomplete="new-password" placeholder="New password (min 6 characters)"><input id="pNew2" type="password" autocomplete="new-password" placeholder="Repeat new password"><button class="primary" id="pPwBtn" type="button">Update password</button></div>
+    <div class="phead">
+      <div class="pav" id="pAv">?</div>
+      <div class="phn" id="pHName"></div>
+      <div class="phe" id="pEmail"></div>
+    </div>
+    <div class="ptabs" role="tablist">
+      <span class="pind" id="pInd"></span>
+      <button class="ptab on" type="button" data-t="name" role="tab"><span class="ti">👤</span>Profile</button>
+      <button class="ptab" type="button" data-t="email" role="tab"><span class="ti">✉️</span>Email</button>
+      <button class="ptab" type="button" data-t="pw" role="tab"><span class="ti">🔒</span>Password</button>
+      <button class="ptab" type="button" data-t="data" role="tab"><span class="ti">📁</span>Data</button>
+    </div>
+
+    <div class="ppanel" data-p="name">
+      <label for="pName">Your name</label>
+      <input id="pName" maxlength="60" placeholder="Your name">
+      <button class="primary full" id="pNameBtn" type="button">Save name</button>
+      <p class="hint">This is shown in the welcome badge at the top of your ledger.</p>
+    </div>
+
+    <div class="ppanel" data-p="email" hidden>
+      <label for="pNewEmail">New email address</label>
+      <input id="pNewEmail" type="email" autocomplete="email" placeholder="new@example.com">
+      <label for="pCurE">Current password</label>
+      <input id="pCurE" type="password" autocomplete="current-password" placeholder="To confirm it’s you">
+      <button class="primary full" id="pEmailBtn" type="button">Update email</button>
+      <p class="hint">We’ll send a confirmation link. Your email changes after you confirm it.</p>
+    </div>
+
+    <div class="ppanel" data-p="pw" hidden>
+      <label for="pCurP">Current password</label>
+      <input id="pCurP" type="password" autocomplete="current-password" placeholder="Your current password">
+      <label for="pNew1">New password</label>
+      <input id="pNew1" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+      <label for="pNew2">Repeat new password</label>
+      <input id="pNew2" type="password" autocomplete="new-password" placeholder="Type it again">
+      <button class="primary full" id="pPwBtn" type="button">Update password</button>
+    </div>
+
+    <div class="ppanel" data-p="data" hidden>
+      <div class="dcard"><div class="ic">⬆️</div><div class="dt"><b>Import from CSV</b><small>Add many gifts at once from a spreadsheet file.</small></div><button class="primary" id="pImp" type="button">Choose file</button></div>
+      <div class="dcard"><div class="ic">⬇️</div><div class="dt"><b>Export to CSV</b><small>Download your whole list as a backup.</small></div><button class="ghost" id="pExp" type="button">Download</button></div>
+    </div>
+
     <div id="pMsg"></div>
+  </div>
+</div>
+<div class="modal" id="impModal" hidden>
+  <div class="mcard">
+    <button class="mx" id="impX" type="button" aria-label="Close">×</button>
+    <div class="atitle" style="font-size:28px;text-align:center">Import from CSV</div>
+    <p class="sub2" id="impSum" style="text-align:center"></p>
+    <div class="tablewrap"><table id="impPrev" style="min-width:0;margin-top:8px"></table></div>
+    <label class="chk"><input type="checkbox" id="impSkip" checked> Skip rows already in my list</label>
+    <div style="display:flex;gap:10px"><button class="primary" id="impGo" type="button" style="flex:1">Import</button><button class="ghost" id="impCancel" type="button">Cancel</button></div>
+    <div id="impMsg" class="hint" style="text-align:center"></div>
+    <p class="hint" style="text-align:center">Columns: Name, Amount, Remarks. It’s the same format Export CSV creates.</p>
+  </div>
+</div>
+<div class="modal" id="secModal" hidden>
+  <div class="mcard">
+    <button class="mx" id="secX" type="button" aria-label="Close">×</button>
+    <div class="atitle" id="secMTitle" style="font-size:28px;text-align:center">New section</div>
+    <div class="psec"><h3>Icon</h3><div class="emojis" id="emojiGrid"></div></div>
+    <div class="psec"><h3>Name</h3><input id="secName" maxlength="40" placeholder="e.g. Engagement, Kanku Pagla, Birthday"></div>
+    <div style="display:flex;gap:10px;margin-top:4px"><button class="primary" id="secSave" type="button" style="flex:1">Save</button><button class="ghost" id="secDel" type="button" hidden style="color:var(--danger)">Delete</button></div>
+    <div id="secMsg" class="hint" style="text-align:center"></div>
+  </div>
+</div>
+<div class="modal" id="hist" hidden>
+  <div class="mcard wide">
+    <button class="mx" id="hClose" type="button" aria-label="Close">×</button>
+    <div class="atitle" id="hTitle" style="font-size:28px;text-align:center">History &amp; backups</div>
+    <div class="tabs" style="margin:14px 0"><button type="button" id="tabBk" class="on">Backups</button><button type="button" id="tabCh">Changes</button></div>
+    <div class="hbar" id="hBackupBar"><input id="hLabel" maxlength="80" placeholder="Label (optional), e.g. Before import"><button class="primary" id="hSave" type="button">Save backup now</button></div>
+    <div id="hList"></div>
+    <div id="hMsg"></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -400,7 +535,9 @@ header{padding-top:58px}
   }
 
   function render(){
+    var entries = curEntries();
     var q = $('q').value.trim(), ql = q.toLowerCase();
+    var so = curSecObj(); $('listTitle').textContent = so ? so.emoji + ' ' + so.name + ' ledger' : '';
     $('clearQ').hidden = !q;
     var total = entries.reduce(function(s,e){return s+e.amount},0);
     var max = entries.reduce(function(m,e){return Math.max(m,e.amount)},0);
@@ -431,7 +568,8 @@ header{padding-top:58px}
       var b2 = document.createElement('button'); b2.className='del'; b2.textContent = confirmId===e.id ? 'Sure?' : 'Delete';
       if(confirmId===e.id) b2.classList.add('sure');
       b2.onclick=function(){ askDelete(e.id) };
-      ac.appendChild(b1); ac.appendChild(b2);
+      var b0 = document.createElement('button'); b0.textContent = '🕘'; b0.title = 'History of this entry'; b0.onclick = function(){ openHistory(e.id, e.name); };
+      ac.appendChild(b0); ac.appendChild(b1); ac.appendChild(b2);
       tb.appendChild(tr);
     });
 
@@ -454,6 +592,7 @@ header{padding-top:58px}
     } else {
       m.textContent = entries.length + (entries.length===1?' entry':' entries');
     }
+    updateChipMeta();
     $('note').textContent = cloud ? 'Saved securely to your account — only you can see this list.' : 'Saved on this device’s browser only.';
   }
 
@@ -465,7 +604,7 @@ header{padding-top:58px}
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16)});
   }
   function persist(e){
-    sb.from('gifts').upsert({id:e.id, name:e.name, amount:e.amount, remarks:e.remarks, ts:e.ts}).then(function(r){ dbErr(r.error); });
+    sb.from('gifts').upsert({id:e.id, name:e.name, amount:e.amount, remarks:e.remarks, ts:e.ts, section_id:e.sid}).then(function(r){ dbErr(r.error); });
   }
   function removeRemote(id){
     sb.from('gifts').delete().eq('id', id).then(function(r){ dbErr(r.error); });
@@ -481,7 +620,7 @@ header{padding-top:58px}
   }
   function resetForm(){
     editingId = null; $('f').reset();
-    $('formTitle').textContent = 'Add a gift'; $('saveBtn').textContent = 'Add'; $('cancelBtn').hidden = true;
+    $('formTitle').textContent = secLabel(); $('saveBtn').textContent = 'Add'; $('cancelBtn').hidden = true;
   }
   $('cancelBtn').onclick = resetForm;
   $('f').addEventListener('submit', function(ev){
@@ -493,7 +632,7 @@ header{padding-top:58px}
       e = entries.find(function(x){return x.id===editingId});
       e.name=name; e.amount=amt; e.remarks=rem; toast('Updated');
     } else {
-      e = {id:uid(), name:name, amount:amt, remarks:rem, ts:Date.now()};
+      e = {id:uid(), name:name, amount:amt, remarks:rem, ts:Date.now(), sid:curSection};
       entries.push(e); toast('Added ' + name);
     }
     var wasEdit = !!editingId;
@@ -521,16 +660,329 @@ header{padding-top:58px}
     return '"' + v.replace(/"/g,'""') + '"';
   }
   $('exportBtn').onclick = function(){
-    if(!entries.length){ toast('Nothing to export yet'); return; }
-    var rows = [['Name','Amount','Remarks']].concat(sorted(entries).map(function(e){return [e.name,e.amount,e.remarks||'']}));
+    var cur = curEntries(); if(!cur.length){ toast('Nothing to export yet'); return; }
+    var rows = [['Name','Amount','Remarks']].concat(sorted(cur).map(function(e){return [e.name,e.amount,e.remarks||'']}));
     var csv = '\ufeff' + rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n');
-    function plain(){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download = 'wedding-gifts.csv'; document.body.appendChild(a); a.click(); a.remove(); toast('Exported'); }
+    function plain(){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); toast('Exported'); }
     if(!window.claude || !claude.use){ plain(); return; }
     claude.use('downloads').then(function(d){
       if(!d){ plain(); return; }
-      return d.save({filename:'wedding-gifts.csv', data:csv}).then(function(){ toast('Exported'); });
+      return d.save({filename:fname(), data:csv}).then(function(){ toast('Exported'); });
     }).catch(function(){ toast('Export was cancelled'); });
   };
+
+  // ---- history & backups ----
+  var hTab = 'backups', hGift = null;
+  function fmtT(iso){ try{ return new Date(iso).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return String(iso); } }
+  function mk(tag, cls, txt){ var n = document.createElement(tag); if(cls) n.className = cls; if(txt != null) n.textContent = txt; return n; }
+  function hmsg(t, bad){ var m = $('hMsg'); m.textContent = t || ''; m.className = bad ? 'err' : ''; }
+  function sure(btn, label, fn){
+    btn.onclick = function(){
+      if(btn.dataset.armed){ fn(); return; }
+      btn.dataset.armed = '1'; btn.textContent = 'Sure?'; btn.classList.add('sure');
+      setTimeout(function(){ if(btn.isConnected){ delete btn.dataset.armed; btn.textContent = label; btn.classList.remove('sure'); } }, 3000);
+    };
+  }
+  function openHistory(giftId, giftName){
+    hGift = giftId || null; hTab = giftId ? 'changes' : 'backups';
+    $('hTitle').textContent = giftId ? 'History of ' + giftName : 'History & backups';
+    $('hist').hidden = false; renderHist();
+  }
+  function renderHist(){
+    $('tabBk').classList.toggle('on', hTab==='backups'); $('tabCh').classList.toggle('on', hTab==='changes');
+    $('hBackupBar').hidden = hTab !== 'backups'; hmsg('');
+    var box = $('hList'); box.textContent = ''; box.appendChild(mk('div','hempty','Loading…'));
+    if(hTab==='backups') loadBackups(); else loadChanges();
+  }
+  function saveBackup(label){
+    var total = entries.reduce(function(s,e){ return s + e.amount; }, 0);
+    var data = entries.map(function(e){ return {id:e.id, name:e.name, amount:e.amount, remarks:e.remarks, ts:e.ts, sid:e.sid}; });
+    return sb.from('gift_backups').insert({label:label || '', count:entries.length, total:total, data:data}).then(function(r){ return r.error || null; });
+  }
+  function loadBackups(){
+    sb.from('gift_backups').select('id,label,count,total,created_at').order('created_at',{ascending:false}).limit(50).then(function(r){
+      var box = $('hList'); box.textContent = '';
+      if(r.error){ hmsg(r.error.message + ' — did you run supabase-history.sql?', true); return; }
+      if(!r.data.length){ box.appendChild(mk('div','hempty','No backups yet. Click “Save backup now”.')); return; }
+      r.data.forEach(function(b){
+        var row = mk('div','hrow'), info = mk('div','hinfo'), act = mk('div','hact');
+        info.appendChild(mk('div','ht', b.label || 'Backup'));
+        info.appendChild(mk('div','hs', fmtT(b.created_at) + ' · ' + b.count + ' entries · ' + inr(b.total)));
+        var rb = mk('button','','Restore'), dl = mk('button','del','Delete');
+        sure(rb, 'Restore', function(){ restoreBackup(b.id); });
+        sure(dl, 'Delete', function(){ sb.from('gift_backups').delete().eq('id', b.id).then(function(x){ if(x.error) hmsg(x.error.message, true); else loadBackups(); }); });
+        act.appendChild(rb); act.appendChild(dl); row.appendChild(info); row.appendChild(act); box.appendChild(row);
+      });
+    });
+  }
+  function restoreBackup(id){
+    hmsg('Restoring…');
+    sb.from('gift_backups').select('data').eq('id', id).single().then(function(r){
+      if(r.error){ hmsg(r.error.message, true); return; }
+      var snap = r.data.data || [], keep = {};
+      snap.forEach(function(x){ keep[x.id] = 1; });
+      saveBackup('Auto: before restore').then(function(err){
+        if(err){ hmsg('Could not save a safety backup first: ' + err.message, true); return; }
+        var gone = entries.filter(function(e){ return !keep[e.id]; }).map(function(e){ return e.id; });
+        var rows = snap.map(function(x){ var o = {id:x.id, name:x.name, amount:x.amount, remarks:x.remarks || '', ts:x.ts}; if(x.sid) o.section_id = x.sid; return o; });
+        var jobs = [], i, j;
+        for(i=0;i<rows.length;i+=500) jobs.push(sb.from('gifts').upsert(rows.slice(i,i+500)));
+        for(j=0;j<gone.length;j+=200) jobs.push(sb.from('gifts').delete().in('id', gone.slice(j,j+200)));
+        Promise.all(jobs).then(function(res){
+          var bad = res.filter(function(x){ return x.error; })[0];
+          if(bad){ hmsg(bad.error.message, true); return; }
+          loadAll(); loadBackups(); toast('Backup restored ✓');
+          hmsg('Restored. A safety backup of the previous list was saved first.');
+        });
+      });
+    });
+  }
+  function loadChanges(){
+    var q = sb.from('gift_history').select('*').order('changed_at',{ascending:false}).limit(200);
+    if(hGift) q = q.eq('gift_id', hGift);
+    q.then(function(r){
+      var box = $('hList'); box.textContent = '';
+      if(hGift){ var back = mk('button','linkbtn','← Show all changes'); back.onclick = function(){ hGift = null; $('hTitle').textContent = 'History & backups'; renderHist(); }; box.appendChild(back); }
+      if(r.error){ hmsg(r.error.message + ' — did you run supabase-history.sql?', true); return; }
+      if(!r.data.length){ box.appendChild(mk('div','hempty','No changes recorded yet. Edits and deletes will appear here.')); return; }
+      r.data.forEach(function(h){
+        var row = mk('div','hrow'), info = mk('div','hinfo'), act = mk('div','hact');
+        info.appendChild(mk('div','ht', (h.action==='edit' ? 'Edited · ' : 'Deleted · ') + h.name));
+        info.appendChild(mk('div','hs', 'Earlier value: ' + inr(h.amount) + (h.remarks ? ' · ' + h.remarks : '') + ' · ' + fmtT(h.changed_at)));
+        var rb = mk('button','','Restore');
+        sure(rb, 'Restore', function(){ restoreChange(h); });
+        act.appendChild(rb); row.appendChild(info); row.appendChild(act); box.appendChild(row);
+      });
+    });
+  }
+  function restoreChange(h){
+    var e = entries.find(function(x){ return x.id === h.gift_id; });
+    if(e){ e.name = h.name; e.amount = Number(h.amount); e.remarks = h.remarks || ''; }
+    else { e = {id:h.gift_id, name:h.name, amount:Number(h.amount), remarks:h.remarks || '', ts:Date.now(), sid:curSection}; entries.push(e); }
+    persist(e); render(); toast('Restored ' + h.name); setTimeout(loadChanges, 700);
+  }
+  $('backupBtn').onclick = function(){
+    if(!entries.length){ toast('Nothing to back up yet'); return; }
+    saveBackup('').then(function(err){ if(err) dbErr(err); else toast('Backup saved ✓'); });
+  };
+  $('hSave').onclick = function(){
+    if(!entries.length){ hmsg('Nothing to back up yet.', true); return; }
+    saveBackup($('hLabel').value.trim().slice(0,80)).then(function(err){
+      if(err){ hmsg(err.message, true); return; }
+      $('hLabel').value = ''; loadBackups(); toast('Backup saved ✓');
+    });
+  };
+  $('histBtn').onclick = function(){ openHistory(); };
+  $('hClose').onclick = function(){ $('hist').hidden = true; };
+  $('hist').addEventListener('click', function(e){ if(e.target === this) this.hidden = true; });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') $('hist').hidden = true; });
+  $('tabBk').onclick = function(){ hTab = 'backups'; renderHist(); };
+  $('tabCh').onclick = function(){ hTab = 'changes'; renderHist(); };
+
+  // ---- sections (separate ledgers) ----
+  var sections = [], curSection = null, SEC_KEY = 'wedding-ledger-section';
+  var EMOJIS = ['💍','🌸','🪔','🎊','🎁','🙏','🏠','🎂','🍬','👶','🎓','✨'];
+  var secEditing = null, secEmoji = EMOJIS[0], delTimer = null, delArmed = false;
+  function curEntries(){ return entries.filter(function(e){ return e.sid === curSection; }); }
+  function curSecObj(){ return sections.filter(function(s){ return s.id === curSection; })[0] || null; }
+  function secLabel(){ var s = curSecObj(); return s ? 'Add a gift to ' + s.emoji + ' ' + s.name : 'Add a gift'; }
+  function fname(){ var s = curSecObj(); return ((s ? s.name : 'wedding').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'gifts') + '-gifts.csv'; }
+  function chipMeta(id){
+    var l = entries.filter(function(e){ return e.sid === id; });
+    return l.length + ' · ' + inr(l.reduce(function(s,e){ return s + e.amount; }, 0));
+  }
+  function updateChipMeta(){
+    sections.forEach(function(s){ var el = document.querySelector('[data-cs="' + s.id + '"]'); if(el) el.textContent = chipMeta(s.id); });
+  }
+  function renderSections(){
+    var bar = $('secBar'); bar.textContent = '';
+    sections.forEach(function(s, i){
+      var b = mk('button', 'chip' + (s.id === curSection ? ' on' : '')); b.type = 'button'; b.style.animationDelay = (i*70) + 'ms';
+      var w = mk('span'); w.appendChild(mk('span', 'cn', s.name));
+      var sm = mk('small', 'cs', chipMeta(s.id)); sm.setAttribute('data-cs', s.id); w.appendChild(sm);
+      b.appendChild(mk('span', 'ce', s.emoji)); b.appendChild(w);
+      b.onclick = function(){ pickSection(s.id); };
+      bar.appendChild(b);
+    });
+    if(!sections.length) return;
+    var add = mk('button', 'chip add', '＋ New section'); add.type = 'button'; add.onclick = function(){ openSec(null); }; bar.appendChild(add);
+    var ed = mk('button', 'chip round', '✎'); ed.type = 'button'; ed.title = 'Edit this section'; ed.setAttribute('aria-label', 'Edit this section');
+    ed.onclick = function(){ if(curSection) openSec(curSection); }; bar.appendChild(ed);
+  }
+  function pickSection(id){
+    curSection = id; try{ localStorage.setItem(SEC_KEY, id); }catch(e){}
+    resetForm(); $('q').value = ''; seen = {}; renderSections(); render();
+  }
+  function buildEmojis(){
+    var g = $('emojiGrid'); g.textContent = '';
+    EMOJIS.forEach(function(em){
+      var b = mk('button', em === secEmoji ? 'on' : '', em); b.type = 'button';
+      b.onclick = function(){ secEmoji = em; buildEmojis(); }; g.appendChild(b);
+    });
+  }
+  function openSec(id){
+    secEditing = id;
+    var s = sections.filter(function(x){ return x.id === id; })[0] || null;
+    $('secMTitle').textContent = s ? 'Edit section' : 'New section';
+    $('secName').value = s ? s.name : '';
+    secEmoji = s ? s.emoji : EMOJIS[sections.length % EMOJIS.length];
+    buildEmojis(); delArmed = false; $('secDel').textContent = 'Delete'; $('secDel').hidden = !s || sections.length < 2;
+    $('secMsg').textContent = ''; $('secSave').disabled = false; $('secModal').hidden = false;
+    setTimeout(function(){ $('secName').focus(); }, 60);
+  }
+  function saveSec(){
+    var name = $('secName').value.trim();
+    if(!name){ $('secMsg').textContent = 'Please type a name.'; return; }
+    $('secSave').disabled = true;
+    if(secEditing){
+      sb.from('sections').update({name:name, emoji:secEmoji}).eq('id', secEditing).then(function(r){
+        $('secSave').disabled = false;
+        if(r.error){ $('secMsg').textContent = r.error.message; return; }
+        var s = curSecObj(); s.name = name; s.emoji = secEmoji;
+        if(!editingId) $('formTitle').textContent = secLabel();
+        $('secModal').hidden = true; renderSections(); render(); toast('Section updated');
+      });
+    } else {
+      var s = {id:uid(), name:name, emoji:secEmoji, sort:sections.length};
+      sb.from('sections').insert(s).then(function(r){
+        $('secSave').disabled = false;
+        if(r.error){ $('secMsg').textContent = r.error.message; return; }
+        sections.push(s); $('secModal').hidden = true; pickSection(s.id); toast('Section added');
+      });
+    }
+  }
+  function delSec(){
+    var id = secEditing, n = entries.filter(function(e){ return e.sid === id; }).length, btn = $('secDel');
+    if(!delArmed){
+      delArmed = true; btn.textContent = 'Tap again to delete' + (n ? ' + ' + n + (n===1?' entry':' entries') : '');
+      clearTimeout(delTimer); delTimer = setTimeout(function(){ delArmed = false; btn.textContent = 'Delete'; }, 3500); return;
+    }
+    sb.from('sections').delete().eq('id', id).then(function(r){
+      if(r.error){ $('secMsg').textContent = r.error.message; return; }
+      entries = entries.filter(function(e){ return e.sid !== id; });
+      sections = sections.filter(function(s){ return s.id !== id; });
+      $('secModal').hidden = true; pickSection(sections[0].id); toast('Section deleted');
+    });
+  }
+  $('secSave').onclick = saveSec; $('secDel').onclick = delSec;
+  $('secName').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); saveSec(); } });
+  $('secX').onclick = function(){ $('secModal').hidden = true; };
+  $('secModal').addEventListener('click', function(e){ if(e.target === this) this.hidden = true; });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') $('secModal').hidden = true; });
+  function getSections(){
+    return sb.from('sections').select('*').order('sort', {ascending:true}).order('created_at', {ascending:true}).then(function(r){
+      if(r.error){ dbErr(r.error); return null; }
+      if(r.data.length) return r.data;
+      var defs = [['Engagement','💍'],['Kanku Pagla','🌸'],['Wedding','🎊']].map(function(d,i){ return {id:uid(), name:d[0], emoji:d[1], sort:i}; });
+      return sb.from('sections').insert(defs).then(function(r2){ if(r2.error){ dbErr(r2.error); return null; } return defs; });
+    });
+  }
+  function loadAll(){
+    getSections().then(function(secs){
+      if(!secs) return;
+      sections = secs.map(function(s){ return {id:s.id, name:s.name, emoji:s.emoji, sort:s.sort}; });
+      return fetchAll(0, []).then(function(rows){
+        var wed = sections.filter(function(s){ return /^wedding$/i.test(s.name); })[0] || sections[0], orphan = false;
+        entries = rows.map(function(x){
+          if(!x.section_id) orphan = true;
+          return {id:x.id, name:x.name, amount:Number(x.amount), remarks:x.remarks||'', ts:Number(x.ts), sid:x.section_id || wed.id};
+        });
+        if(orphan) sb.from('gifts').update({section_id:wed.id}).is('section_id', null).then(function(r){ dbErr(r.error); });
+        var saved = null; try{ saved = localStorage.getItem(SEC_KEY); }catch(e){}
+        curSection = sections.some(function(s){ return s.id === saved; }) ? saved : sections[0].id;
+        seen = {}; resetForm(); renderSections(); render();
+      });
+    });
+  }
+
+  // ---- CSV import ----
+  var pending = [], badCount = 0;
+  function parseCSV(t){
+    t = t.replace(/^\ufeff/, '');
+    var first = t.split(/\r?\n/)[0], d = (first.indexOf(',') < 0 && first.indexOf(';') > -1) ? ';' : ',';
+    var rows = [], row = [], f = '', q = false;
+    for(var i=0;i<t.length;i++){
+      var c = t[i];
+      if(q){ if(c==='"'){ if(t[i+1]==='"'){ f+='"'; i++; } else q = false; } else f += c; }
+      else if(c==='"') q = true;
+      else if(c===d){ row.push(f); f = ''; }
+      else if(c==='\n' || c==='\r'){ if(c==='\r' && t[i+1]==='\n') i++; row.push(f); f = ''; rows.push(row); row = []; }
+      else f += c;
+    }
+    if(f!=='' || row.length){ row.push(f); rows.push(row); }
+    return rows.filter(function(r){ return r.some(function(x){ return x.trim()!==''; }); });
+  }
+  function cleanText(v, max){ return String(v==null?'':v).replace(/^'(?=[=+\-@])/, '').trim().slice(0, max); }
+  function cleanAmt(v){ var n = parseFloat(String(v==null?'':v).replace(/[₹,\s]|rs\.?/gi, '')); return (isFinite(n) && n >= 0) ? n : null; }
+  function mapRows(rows){
+    if(!rows.length) return null;
+    var h = rows[0].map(function(x){ return x.trim().toLowerCase(); });
+    var find = function(re){ for(var i=0;i<h.length;i++){ if(re.test(h[i])) return i; } return -1; };
+    var ni = find(/^(name|guest|person|naam)/), ai = find(/(amount|amt|rupee|^rs|money|gift|₹)/), ri = find(/(remark|note|comment)/), start = 1;
+    if(ni < 0 || ai < 0){
+      if(rows[0].length >= 2 && cleanAmt(rows[0][1]) !== null){ ni = 0; ai = 1; ri = rows[0].length > 2 ? 2 : -1; start = 0; }
+      else return null;
+    }
+    var ok = [], bad = 0;
+    rows.slice(start).forEach(function(r){
+      var name = cleanText(r[ni], 120), amt = cleanAmt(r[ai]);
+      if(!name || amt === null){ bad++; return; }
+      ok.push({name:name, amount:amt, remarks: ri > -1 ? cleanText(r[ri], 300) : ''});
+    });
+    return {ok:ok, bad:bad};
+  }
+  function rowKey(x){ return x.name.toLowerCase() + '|' + x.amount + '|' + (x.remarks||'').toLowerCase(); }
+  function impRows(){
+    if(!$('impSkip').checked) return pending;
+    var have = {}; curEntries().forEach(function(e){ have[rowKey(e)] = 1; });
+    return pending.filter(function(x){ return !have[rowKey(x)]; });
+  }
+  function impRefresh(){
+    var rows = impRows(), total = rows.reduce(function(s,x){ return s + x.amount; }, 0);
+    var t = rows.length + ' ' + (rows.length===1?'entry':'entries') + ' ready · total ' + inr(total);
+    if(pending.length - rows.length) t += ' · ' + (pending.length - rows.length) + ' already in your list';
+    if(badCount) t += ' · ' + badCount + ' row' + (badCount===1?'':'s') + ' ignored (missing name or amount)';
+    $('impSum').textContent = t; $('impGo').disabled = !rows.length;
+    var tb = $('impPrev'); tb.textContent = '';
+    rows.slice(0,5).forEach(function(x){
+      var tr = document.createElement('tr');
+      [x.name, inr(x.amount), x.remarks||'—'].forEach(function(v){ var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  }
+  function handleCsv(text){
+    var m = mapRows(parseCSV(text));
+    if(!m){ toast('Could not find Name and Amount columns in that file', 4500); return; }
+    if(!m.ok.length){ toast('No valid rows found in that file', 4000); return; }
+    pending = m.ok; badCount = m.bad; $('impSkip').checked = true; $('impMsg').textContent = '';
+    impRefresh(); $('impModal').hidden = false;
+  }
+  function doImport(){
+    var rows = impRows(); if(!rows.length) return;
+    var base = Date.now(), list = rows.map(function(x,i){ return {id:uid(), name:x.name, amount:x.amount, remarks:x.remarks, ts:base - i, sid:curSection}; });
+    $('impGo').disabled = true; $('impMsg').textContent = 'Importing…';
+    var done = 0;
+    (function next(){
+      if(done >= list.length){
+        $('impModal').hidden = true; render(); toast('Imported ' + list.length + ' entries'); return;
+      }
+      var chunk = list.slice(done, done + 500);
+      sb.from('gifts').insert(chunk.map(function(x){ return {id:x.id, name:x.name, amount:x.amount, remarks:x.remarks, ts:x.ts, section_id:x.sid}; })).then(function(r){
+        if(r.error){ $('impMsg').textContent = 'Stopped: ' + r.error.message; $('impGo').disabled = false; render(); return; }
+        entries = entries.concat(chunk); done += chunk.length; next();
+      });
+    })();
+  }
+  $('importBtn').onclick = function(){ $('csvFile').click(); };
+  $('csvFile').onchange = function(){
+    var f = this.files[0]; this.value = ''; if(!f) return;
+    if(f.size > 2000000){ toast('That file is too large', 3000); return; }
+    var r = new FileReader(); r.onload = function(){ handleCsv(String(r.result)); }; r.readAsText(f);
+  };
+  $('impSkip').onchange = impRefresh; $('impGo').onclick = doImport;
+  $('impCancel').onclick = $('impX').onclick = function(){ $('impModal').hidden = true; };
+  $('impModal').addEventListener('click', function(e){ if(e.target === this) this.hidden = true; });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') $('impModal').hidden = true; });
 
   // ---- start: login + cloud database ----
   var curUser = null, mode = 'in';
@@ -550,12 +1002,6 @@ header{padding-top:58px}
       if(r.error){ dbErr(r.error); return acc; }
       acc = acc.concat(r.data);
       return r.data.length===1000 ? fetchAll(from+1000, acc) : acc;
-    });
-  }
-  function loadAll(){
-    fetchAll(0, []).then(function(rows){
-      entries = rows.map(function(x){ return {id:x.id, name:x.name, amount:Number(x.amount), remarks:x.remarks||'', ts:Number(x.ts)}; });
-      seen = {}; render();
     });
   }
   setMode('in'); render();
@@ -589,31 +1035,44 @@ header{padding-top:58px}
     function openProfile(){
       sb.auth.getUser().then(function(r){
         var u = r.data && r.data.user; if(!u) return;
+        var nm = (u.user_metadata || {}).full_name || '';
         $('pEmail').textContent = u.email + (u.new_email ? ' (change pending: ' + u.new_email + ')' : '');
-        $('pName').value = (u.user_metadata || {}).full_name || '';
-        ['pCur','pNewEmail','pNew1','pNew2'].forEach(function(i){ $(i).value = ''; });
-        pmsg(''); $('profile').hidden = false;
+        $('pName').value = nm; setHead(nm || u.email.split('@')[0]);
+        ['pCurE','pCurP','pNewEmail','pNew1','pNew2'].forEach(function(i){ $(i).value = ''; });
+        $('profile').hidden = false; showTab('name');
       });
     }
-    function verifyCurrent(){
-      var cur = $('pCur').value;
+    function setHead(n){ $('pHName').textContent = n; $('pAv').textContent = (n || '?').charAt(0).toUpperCase(); }
+    function showTab(name){
+      var on = null;
+      document.querySelectorAll('.ptab').forEach(function(t){ var is = t.dataset.t === name; t.classList.toggle('on', is); t.setAttribute('aria-selected', is); if(is) on = t; });
+      document.querySelectorAll('.ppanel').forEach(function(p){ p.hidden = p.dataset.p !== name; });
+      if(on){ var ind = $('pInd'); ind.style.width = on.offsetWidth + 'px'; ind.style.left = on.offsetLeft + 'px'; }
+      pmsg('');
+    }
+    function verifyCurrent(id){
+      var cur = $(id).value;
       if(!cur){ pmsg('Enter your current password first.', true); return Promise.resolve(false); }
       return sb.auth.getUser().then(function(r){ return sb.auth.signInWithPassword({email:r.data.user.email, password:cur}); })
         .then(function(r){ if(r.error){ pmsg('Current password is not correct.', true); return false; } return true; });
     }
     $('profileBtn').onclick = openProfile;
-    $('pClose').onclick = function(){ $('profile').hidden = true; };
+    document.querySelectorAll('.ptab').forEach(function(t){ t.onclick = function(){ showTab(t.dataset.t); }; });
+    window.addEventListener('resize', function(){ var t = document.querySelector('.ptab.on'); if(t && !$('profile').hidden){ $('pInd').style.width = t.offsetWidth + 'px'; $('pInd').style.left = t.offsetLeft + 'px'; } });
+    $('pImp').onclick = function(){ $('profile').hidden = true; $('csvFile').click(); };
+    $('pExp').onclick = function(){ $('exportBtn').click(); };
+    $('pClose').onclick = function(){ $('profile').hidden = true; $('hist').hidden = true; };
     $('profile').addEventListener('click', function(e){ if(e.target === this) this.hidden = true; });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') $('profile').hidden = true; });
     $('pNameBtn').onclick = function(){
       var n = $('pName').value.trim();
       if(!n){ pmsg('Please enter a name.', true); return; }
-      sb.auth.updateUser({data:{full_name:n}}).then(function(r){ if(r.error) pmsg(r.error.message, true); else pmsg('Name updated ✓'); });
+      sb.auth.updateUser({data:{full_name:n}}).then(function(r){ if(r.error) pmsg(r.error.message, true); else { pmsg('Name updated ✓'); setHead(n); } });
     };
     $('pEmailBtn').onclick = function(){
       var ne = $('pNewEmail').value.trim();
       if(!ne){ pmsg('Enter the new email address.', true); return; }
-      verifyCurrent().then(function(ok){
+      verifyCurrent('pCurE').then(function(ok){
         if(!ok) return;
         sb.auth.updateUser({email:ne}, {emailRedirectTo: location.origin}).then(function(r){
           if(r.error) pmsg(r.error.message, true);
@@ -625,11 +1084,11 @@ header{padding-top:58px}
       var a = $('pNew1').value, b = $('pNew2').value;
       if(a.length < 6){ pmsg('New password must be at least 6 characters.', true); return; }
       if(a !== b){ pmsg('The two new passwords do not match.', true); return; }
-      verifyCurrent().then(function(ok){
+      verifyCurrent('pCurP').then(function(ok){
         if(!ok) return;
         sb.auth.updateUser({password:a}).then(function(r){
           if(r.error) pmsg(r.error.message, true);
-          else { pmsg('Password changed ✓'); ['pCur','pNew1','pNew2'].forEach(function(i){ $(i).value = ''; }); }
+          else { pmsg('Password changed ✓'); ['pCurP','pNew1','pNew2'].forEach(function(i){ $(i).value = ''; }); }
         });
       });
     };
@@ -645,7 +1104,7 @@ header{padding-top:58px}
       if(id === curUser) return;
       curUser = id;
       if(id){ showApp(true); $('pw').value = ''; setTimeout(loadAll, 0); }
-      else { entries = []; seen = {}; resetForm(); render(); showApp(false); $('profile').hidden = true; }
+      else { entries = []; sections = []; curSection = null; seen = {}; resetForm(); renderSections(); render(); showApp(false); $('profile').hidden = true; }
     });
   }
 })();
